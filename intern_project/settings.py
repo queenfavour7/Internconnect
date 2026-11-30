@@ -1,3 +1,6 @@
+import os
+import dj_database_url
+
 """
 Django settings for intern_project project.
 
@@ -26,9 +29,11 @@ SECRET_KEY = 'django-insecure-a%12qxkf_5n@+%9s4uyr^$1w9i=sc*@&6t75lmh6qj27%+%3qw
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+CSRF_TRUSTED_ORIGINS =  ['https://*.loca.lt']
 
 # Application definition
+AUTH_USER_MODEL = 'login.user'
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -38,6 +43,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'Internapp',
+    'login',
+    'companydashboard',
+    'studentsdashboard',
+    'admin_monitor',
     'tailwind',
     'theme',
 ]
@@ -117,14 +126,24 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
+SECRET_KEY = os.environ.get('SECRET_KEY', 'your-local-dev-secret-key')
+DEBUG = 'RENDER' not in os.environ
+
+ALLOWED_HOSTS = []
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+
 STATIC_URL = '/static/'
 
 # Tell Django where to look for your static asset folders
 import os
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
-]
+   BASE_DIR / 'static', 
 
+]
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -134,3 +153,22 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+import os
+
+# Absolute filesystem path to the directory that will hold user-uploaded files.
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+MEDIA_URL = '/media/'
+
+# Redirects the student back to the login page after logging out
+#LOGOUT_REDIRECT_URL = 'login'
+
+#LOGIN_URL = '/auth/login/'  
+#LOGIN_REDIRECT_URL = '/companydashboard/'
+#LOGIN_REDIRECT_URL = '/studentdashboard/'
+
+LOGOUT_REDIRECT_URL = 'login'
+LOGIN_URL = '/auth/login/'  
+
+LOGIN_REDIRECT_URL = '/auth-callback/'

@@ -1,0 +1,1155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternConnect | Login</title>
+</head>
+<body>
+    <style>
+
+:root {
+    --bg: #08090c;
+    --panel: #101218;
+    --field: #0b0d12;
+    --border: #292c36;
+    --text: #f5f5f7;
+    --muted: #9b9eaa;
+    --purple: #a78bfa;
+    --lime: #c4f36b;
+    --danger: #ff7777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    min-height: 100vh;
+}
+
+/* Welcome panel */
+
+.welcome-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 42px 8%;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(167, 139, 250, 0.16),
+            transparent 38%
+        ),
+        #0d0f15;
+    border-right: 1px solid #22242c;
+}
+
+.brand,
+.mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--lime);
+    color: #10120b;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.brand-highlight {
+    color: var(--purple);
+}
+
+.welcome-content {
+    max-width: 510px;
+    margin: 70px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.welcome-content h1 span {
+    display: block;
+    color: var(--purple);
+}
+
+.welcome-content > p {
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 23px;
+}
+
+.benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: var(--lime);
+    background: rgba(196, 243, 107, 0.1);
+}
+
+.benefit strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.benefit p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panel-note {
+    color: #777b88;
+    font-size: 11px;
+}
+
+/* Form panel */
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 7%;
+    background: var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 490px;
+}
+
+.mobile-brand {
+    display: none;
+    margin-bottom: 35px;
+}
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.form-heading h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.form-heading > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Student / company tabs */
+
+.account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #0d0f14;
+    margin-bottom: 20px;
+}
+
+.account-tab {
+    min-height: 48px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.account-tab span {
+    margin-right: 7px;
+}
+
+.account-tab:hover {
+    color: var(--text);
+}
+
+.account-tab.active {
+    background: #20212a;
+    border-color: #393344;
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--purple);
+}
+
+/* Signup / login switch */
+
+.mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 23px;
+}
+
+.mode-button {
+    padding: 12px 5px;
+    color: var(--muted);
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mode-button.active {
+    color: var(--lime);
+    border-bottom-color: var(--lime);
+}
+
+/* Form fields */
+
+#authForm {
+    width: 100%;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label,
+.label-row label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e7e7eb;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 13px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+    color: #656977;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+}
+
+.field select {
+    color-scheme: dark;
+}
+
+.field select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.field small {
+    display: block;
+    margin-top: 6px;
+    color: #858896;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.forgot-link {
+    margin-bottom: 8px;
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.forgot-link:hover {
+    color: var(--lime);
+}
+
+/* Password */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#passwordMessage {
+    min-height: 0;
+}
+
+#passwordMessage.error {
+    color: var(--danger);
+}
+
+#passwordMessage.success {
+    color: var(--lime);
+}
+
+/* Terms */
+
+.terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 5px 0 20px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.terms-row input {
+    flex-shrink: 0;
+    margin-top: 4px;
+    accent-color: var(--lime);
+}
+
+/* Submit */
+
+.submit-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 18px;
+    border: 1px solid var(--lime);
+    border-radius: 9px;
+    background: var(--lime);
+    color: #11130c;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.submit-button:hover {
+    background: #d6ff91;
+    transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.security-note {
+    margin-top: 17px;
+    color: #777b88;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* Django messages */
+
+.messages {
+    margin-bottom: 16px;
+}
+
+.message {
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.message.error {
+    color: #ffb1b1;
+    background: rgba(255, 70, 70, 0.08);
+    border-color: rgba(255, 70, 70, 0.25);
+}
+
+.message.success {
+    color: var(--lime);
+    background: rgba(196, 243, 107, 0.08);
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+    .auth-layout {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .welcome-panel {
+        padding: 32px 7%;
+    }
+
+    .form-panel {
+        padding: 35px 5%;
+    }
+
+    .welcome-content h1 {
+        font-size: 42px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-panel {
+        display: none;
+    }
+
+    .form-panel {
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 35px 6% 45px;
+    }
+
+    .auth-card {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .mobile-brand {
+        display: inline-flex;
+    }
+
+    .form-heading h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 380px) {
+    .form-panel {
+        padding: 25px 5% 35px;
+    }
+
+    .account-tab {
+        font-size: 12px;
+    }
+
+    .field input,
+    .field select {
+        min-height: 44px;
+    }
+}
+
+    </style>
+<main class="auth-layout">
+
+    <!-- Left information panel -->
+    <section class="welcome-panel">
+        <a href="/" class="brand">
+            <span class="brand-icon">I</span>
+            <span>Intern<span class="brand-highlight">Connect</span></span>
+        </a>
+
+        <div class="welcome-content">
+            <span class="eyebrow">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Find your place.
+                <span>Build your future.</span>
+            </h1>
+
+            <p>
+                Connect Nigerian students with companies and
+                technology hubs offering internship opportunities.
+            </p>
+
+            <div class="benefit">
+                <span class="benefit-icon">&#10003;</span>
+                <div>
+                    <strong>For Students</strong>
+                    <p>Discover internship opportunities near you.</p>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">&#10003;</span>
+                <div>
+                    <strong>For Companies</strong>
+                    <p>Register your organisation and find emerging talent.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="panel-note">
+            Connecting talent with opportunity across Nigeria.
+        </p>
+    </section>
+
+    <!-- Authentication panel -->
+    <section class="form-panel">
+        <div class="auth-card">
+
+            <div class="mobile-brand">
+                <span class="brand-icon">I</span>
+                <span>Intern<span class="brand-highlight">Connect</span></span>
+            </div>
+
+            <div class="form-heading">
+                <span class="eyebrow">WELCOME TO INTERNCONNECT</span>
+                <h2 id="formTitle">Create your account</h2>
+                <p id="formSubtitle">
+                    Choose how you want to use InternConnect.
+                </p>
+            </div>
+
+            <!-- Account type tabs -->
+            <div class="account-tabs" role="tablist"
+                 aria-label="Choose account type">
+
+                <button type="button"
+                        class="account-tab active"
+                        id="studentTab"
+                        role="tab"
+                        aria-selected="true"
+                        data-type="student">
+                    <span>&#127891;</span>
+                    Student
+                </button>
+
+                <button type="button"
+                        class="account-tab"
+                        id="companyTab"
+                        role="tab"
+                        aria-selected="false"
+                        data-type="company">
+                    <span>&#127970;</span>
+                    Company
+                </button>
+            </div>
+
+            <div class="mode-switch">
+                <button type="button"
+                        class="mode-button active"
+                        id="signupMode">
+                    Create account
+                </button>
+
+                <button type="button"
+                        class="mode-button"
+                        id="loginMode">
+                    Log in
+                </button>
+            </div>
+
+            <!-- Django messages -->
+            {% if messages %}
+                <div class="messages" aria-live="polite">
+                    {% for message in messages %}
+                        <p class="message {{ message.tags }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="message error" role="alert">
+                    Please check your details and try again.
+                </div>
+            {% endif %}
+
+            <!-- Inside login.html -->
+            <form id="authForm" method="POST" action="{% url 'login:login' %}">
+                 {% csrf_token %}
+
+                <input type="hidden"
+                       name="account_type"
+                       id="accountType" 
+                       value="student">
+
+                <input type="hidden"
+                       name="form_action"
+                       id="formAction"
+                       value="signup">
+
+                <!-- Student / company name -->
+                <div class="field" id="nameField">
+                    <label for="fullName" id="nameLabel">Full name</label>
+                    <input type="text"
+                           id="fullName"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           autocomplete="name">
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <!-- Student location -->
+                <div id="studentFields">
+
+                    <div class="field">
+                        <label for="state">State / FCT</label>
+                        <select id="state" name="state">
+                            <option value="">Select your state</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="city">Nearest city</label>
+                        <select id="city" name="city" disabled>
+                            <option value="">Select a state first</option>
+                        </select>
+                        <small>
+                            Choose your preferred location for finding internships.
+                        </small>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course / field of study</label>
+                        <input type="text"
+                               id="course"
+                               name="course"
+                               placeholder="e.g. Software Engineering">
+                    </div>
+                </div>
+
+                <!-- Company registration fields -->
+                <div id="companyFields" hidden>
+
+                    <div class="field">
+                        <label for="companyName">Company name</label>
+                        <input type="text"
+                               id="companyName"
+                               name="company_name"
+                               placeholder="Enter your organisation's name">
+                    </div>
+
+                    <div class="field">
+                        <label for="companyState">Company state / FCT</label>
+                        <select id="companyState" name="company_state">
+                            <option value="">Select company state</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="companyCity">Company city</label>
+                        <select id="companyCity" name="company_city" disabled>
+                            <option value="">Select a state first</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="industry">Industry / technology field</label>
+                        <select id="industry" name="industry">
+                            <option value="">Select a field</option>
+                            <option value="Software Development">Software Development</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Data Analysis">Data Analysis</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="website">Company website (optional)</label>
+                        <input type="url"
+                               id="website"
+                               name="website"
+                               placeholder="">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="field">
+                    <div class="label-row">
+                        <label for="password">Password</label>
+                        <a href="#" id="forgotPassword" class="forgot-link">
+                             Forgot password?
+                        </a>
+                    </div>
+
+                    <div class="password-wrap">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Confirm password: signup only -->
+                <div class="field" id="confirmField">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirm_password"
+                           placeholder="Enter your password again"
+                           autocomplete="new-password">
+                    <small id="passwordMessage" aria-live="polite"></small>
+                </div>
+
+                <label class="terms-row" id="termsRow">
+                    <input type="checkbox" id="terms" name="terms_accepted">
+                    <span>
+                        I agree to the terms of use and privacy policy.
+                    </span>
+                </label>
+
+                <button type="submit" class="submit-button" id="submitButton">
+                    Create student account
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+
+                <p class="security-note">
+                    Your account information is submitted securely.
+                </p>
+            </form>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Main form elements
+    const form = document.getElementById("authForm");
+
+    const studentTab = document.getElementById("studentTab");
+    const companyTab = document.getElementById("companyTab");
+
+    const signupMode = document.getElementById("signupMode");
+    const loginMode = document.getElementById("loginMode");
+
+    const accountType = document.getElementById("accountType");
+    const formAction = document.getElementById("formAction");
+
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+    const submitButton = document.getElementById("submitButton");
+
+    const nameField = document.getElementById("nameField");
+    const nameLabel = document.getElementById("nameLabel");
+    const fullName = document.getElementById("fullName");
+
+    const studentFields = document.getElementById("studentFields");
+    const companyFields = document.getElementById("companyFields");
+
+    const stateSelect = document.getElementById("state");
+    const citySelect = document.getElementById("city");
+
+    const companyState = document.getElementById("companyState");
+    const companyCity = document.getElementById("companyCity");
+
+    const course = document.getElementById("course");
+    const companyName = document.getElementById("companyName");
+    const industry = document.getElementById("industry");
+    const website = document.getElementById("website");
+
+    const confirmField = document.getElementById("confirmField");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const password = document.getElementById("password");
+    const passwordMessage = document.getElementById("passwordMessage");
+
+    const termsRow = document.getElementById("termsRow");
+    const terms = document.getElementById("terms");
+    const forgotPassword = document.getElementById("forgotPassword");
+
+    const togglePassword = document.getElementById("togglePassword");
+
+    let selectedType = "student";
+    let selectedMode = "signup";
+
+    // States and example cities.
+    // Expand this list with additional cities as your app grows.
+    const locations = {
+        "Abia": ["Aba", "Umuahia", "Ohafia"],
+        "Adamawa": ["Yola", "Mubi", "Jimeta"],
+        "Akwa Ibom": ["Uyo", "Eket", "Ikot Ekpene"],
+        "Anambra": ["Awka", "Onitsha", "Nnewi", "Ekwulobia"],
+        "Bauchi": ["Bauchi", "Azare", "Misau"],
+        "Bayelsa": ["Yenagoa", "Brass", "Ogbia"],
+        "Benue": ["Makurdi", "Gboko", "Otukpo"],
+        "Borno": ["Maiduguri", "Biu", "Bama"],
+        "Cross River": ["Calabar", "Ikom", "Ogoja"],
+        "Delta": ["Asaba", "Warri", "Sapele", "Ughelli"],
+        "Ebonyi": ["Abakaliki", "Afikpo", "Onueke"],
+        "Edo": ["Benin City", "Auchi", "Ekpoma"],
+        "Ekiti": ["Ado-Ekiti", "Ikere-Ekiti", "Ijero-Ekiti"],
+        "Enugu": ["Enugu", "Nsukka", "Agbani"],
+        "Gombe": ["Gombe", "Kumo", "Billiri"],
+        "Imo": ["Owerri", "Orlu", "Okigwe"],
+        "Jigawa": ["Dutse", "Hadejia", "Kazaure"],
+        "Kaduna": ["Kaduna", "Zaria", "Kafanchan"],
+        "Kano": ["Kano", "Wudil", "Gwarzo"],
+        "Katsina": ["Katsina", "Daura", "Funtua"],
+        "Kebbi": ["Birnin Kebbi", "Argungu", "Yauri"],
+        "Kogi": ["Lokoja", "Okene", "Kabba"],
+        "Kwara": ["Ilorin", "Offa", "Jebba"],
+        "Lagos": ["Ikeja", "Lekki", "Epe", "Badagry", "Ikorodu"],
+        "Nasarawa": ["Lafia", "Keffi", "Karu"],
+        "Niger": ["Minna", "Bida", "Suleja"],
+        "Ogun": ["Abeokuta", "Ijebu-Ode", "Sagamu", "Ota"],
+        "Ondo": ["Akure", "Ondo", "Owo"],
+        "Osun": ["Osogbo", "Ile-Ife", "Ilesa"],
+        "Oyo": ["Ibadan", "Ogbomoso", "Oyo", "Iseyin"],
+        "Plateau": ["Jos", "Bukuru", "Pankshin"],
+        "Rivers": ["Port Harcourt", "Eleme", "Bonny", "Okrika"],
+        "Sokoto": ["Sokoto", "Tambuwal", "Wurno"],
+        "Taraba": ["Jalingo", "Wukari", "Bali"],
+        "Yobe": ["Damaturu", "Potiskum", "Gashua"],
+        "Zamfara": ["Gusau", "Kaura Namoda", "Talata Mafara"],
+        "Federal Capital Territory": [
+            "Abuja Municipal",
+            "Gwagwalada",
+            "Bwari",
+            "Kuje",
+            "Kwali",
+            "Abaji"
+        ]
+    };
+
+    // Add all states to a select element.
+    function populateStates(selectElement) {
+        Object.keys(locations).sort().forEach(function (state) {
+            const option = document.createElement("option");
+            option.value = state;
+            option.textContent = state;
+            selectElement.appendChild(option);
+        });
+    }
+
+    populateStates(stateSelect);
+    populateStates(companyState);
+
+    // Update cities whenever a state changes.
+    function updateCities(stateElement, cityElement) {
+        const state = stateElement.value;
+        const cities = locations[state] || [];
+
+        cityElement.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = state
+            ? "Select your nearest city"
+            : "Select a state first";
+
+        cityElement.appendChild(placeholder);
+        cityElement.disabled = !state;
+
+        cities.forEach(function (city) {
+            const option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            cityElement.appendChild(option);
+        });
+    }
+
+    stateSelect.addEventListener("change", function () {
+        updateCities(stateSelect, citySelect);
+    });
+
+    companyState.addEventListener("change", function () {
+        updateCities(companyState, companyCity);
+    });
+
+    // Show or hide signup-only fields.
+    function setRequired(element, required) {
+        if (element) {
+            element.required = required;
+        }
+    }
+
+    function updateForm() {
+        const isSignup = selectedMode === "signup";
+        const isStudent = selectedType === "student";
+
+        accountType.value = selectedType;
+        formAction.value = selectedMode;
+
+        // Account type tabs
+        studentTab.classList.toggle("active", isStudent);
+        companyTab.classList.toggle("active", !isStudent);
+
+        studentTab.setAttribute("aria-selected", String(isStudent));
+        companyTab.setAttribute("aria-selected", String(!isStudent));
+
+        // Signup/login tabs
+        signupMode.classList.toggle("active", isSignup);
+        loginMode.classList.toggle("active", !isSignup);
+
+        // Headings and button text
+        if (isSignup) {
+            formTitle.textContent = isStudent
+                ? "Create your student account"
+                : "Register your company";
+
+            formSubtitle.textContent = isStudent
+                ? "Find internship opportunities near you."
+                : "Register your organisation to reach students.";
+
+            submitButton.innerHTML = isStudent
+                ? 'Create student account <span aria-hidden="true">&rarr;</span>'
+                : 'Register company <span aria-hidden="true">&rarr;</span>';
+        } else {
+            formTitle.textContent = isStudent
+                ? "Student login"
+                : "Company login";
+
+            formSubtitle.textContent = isStudent
+                ? "Log in to find and manage internship opportunities."
+                : "Log in to manage your company profile.";
+
+            submitButton.innerHTML = isStudent
+                ? 'Log in as student <span aria-hidden="true">&rarr;</span>'
+                : 'Log in as company <span aria-hidden="true">&rarr;</span>';
+        }
+
+        // Name field
+        nameField.hidden = !isSignup;
+        nameLabel.textContent = isStudent ? "Full name" : "Account contact name";
+        fullName.placeholder = isStudent
+            ? "Enter your full name"
+            : "Enter the account contact person's name";
+
+        setRequired(fullName, isSignup);
+
+        // Student fields
+        studentFields.hidden = !isSignup || !isStudent;
+
+        setRequired(stateSelect, isSignup && isStudent);
+        setRequired(citySelect, isSignup && isStudent);
+        setRequired(course, isSignup && isStudent);
+
+        // Company fields
+        companyFields.hidden = !isSignup || isStudent;
+
+        setRequired(companyName, isSignup && !isStudent);
+        setRequired(companyState, isSignup && !isStudent);
+        setRequired(companyCity, isSignup && !isStudent);
+        setRequired(industry, isSignup && !isStudent);
+
+        // Signup-only fields
+        confirmField.hidden = !isSignup;
+        termsRow.hidden = !isSignup;
+
+        setRequired(confirmPassword, isSignup);
+        setRequired(terms, isSignup);
+
+        // Login fields
+        forgotPassword.hidden = isSignup;
+
+        password.autocomplete = isSignup
+            ? "new-password"
+            : "current-password";
+
+        // Clear old confirmation messages when changing modes.
+        passwordMessage.textContent = "";
+        passwordMessage.className = "";
+    }
+
+    // Account type selection
+    studentTab.addEventListener("click", function () {
+        selectedType = "student";
+        updateForm();
+    });
+
+    companyTab.addEventListener("click", function () {
+        selectedType = "company";
+        updateForm();
+    });
+
+    // Signup / login selection
+    signupMode.addEventListener("click", function () {
+        selectedMode = "signup";
+        updateForm();
+    });
+
+    loginMode.addEventListener("click", function () {
+        selectedMode = "login";
+        updateForm();
+    });
+
+    // Show and hide password
+    togglePassword.addEventListener("click", function () {
+        const isHidden = password.type === "password";
+
+        password.type = isHidden ? "text" : "password";
+        togglePassword.textContent = isHidden ? "Hide" : "Show";
+        togglePassword.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+    });
+
+    // Confirm password feedback
+    function checkPasswords() {
+        if (selectedMode !== "signup" || !confirmPassword.value) {
+            passwordMessage.textContent = "";
+            passwordMessage.className = "";
+            return true;
+        }
+
+        const matches = password.value === confirmPassword.value;
+
+        passwordMessage.textContent = matches
+            ? "Passwords match."
+            : "Passwords do not match.";
+
+        passwordMessage.className = matches ? "success" : "error";
+
+        return matches;
+    }
+
+    password.addEventListener("input", checkPasswords);
+    confirmPassword.addEventListener("input", checkPasswords);
+    // Validate before routing/submitting.
+    form.addEventListener("submit", function (event) {
+
+        if (selectedMode === "signup" && !checkPasswords()) {
+            event.preventDefault();
+            confirmPassword.focus();
+            return;
+        }
+
+
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            form.reportValidity();
+            return;
+        }
+
+        //event.preventDefault(); 
+        
+        //const activeAccountType = document.getElementById('accountType').value;
+        
+     //if (activeAccountType === 'company') {
+   // window.location.href = '/companydashboard/';
+   //  } 
+   //  else {
+   // window.location.href = '/studentsdashboard/'; 
+   // }
+
+    });
+
+    updateForm();
+});
+
+</script>
+</body>
+</html>

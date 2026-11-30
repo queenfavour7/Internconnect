@@ -1,0 +1,348 @@
+{% load static %}
+<style>
+
+.how-it-works {
+    background: #080a0e;
+    color: #ffffff;
+    padding: 100px 7%;
+    font-family: Arial, sans-serif;
+}
+
+.how-header {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-tag {
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.how-header h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 15px 0;
+}
+
+.how-header h2 span {
+    color: #a78bfa;
+}
+
+.how-header p,
+.process-card p,
+.process-bottom p {
+    color: #a1a1aa;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.process-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.process-tab {
+    padding: 13px 28px;
+    border: 1px solid #30343c;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.process-tab.active,
+.process-tab:hover {
+    background: #a78bfa;
+    border-color: #a78bfa;
+    color: #080a0e;
+}
+
+.process-content {
+    display: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.process-content.active {
+    display: grid;
+}
+
+.process-card {
+    position: relative;
+    background: #11151c;
+    border: 1px solid #252a34;
+    border-radius: 14px;
+    padding: 25px 18px;
+    min-height: 260px;
+    transition: 0.3s;
+}
+
+.process-card:hover {
+    transform: translateY(-7px);
+    border-color: #a78bfa;
+}
+
+.step-number {
+    color: #a78bfa;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.step-icon {
+    font-size: 30px;
+    margin: 25px 0 18px;
+}
+
+.process-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    font-size: 13px;
+}
+
+.process-bottom {
+    text-align: center;
+    margin-top: 65px;
+    padding: 45px 20px;
+    background: #11151c;
+    border: 1px solid #252a34;
+    border-radius: 15px;
+}
+
+.process-bottom h3 {
+    font-size: 25px;
+}
+
+.process-cta {
+    display: inline-flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+    padding: 14px 28px;
+    border-radius: 7px;
+    background: #a78bfa;
+    color: #080a0e;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.process-cta:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 1000px) {
+    .process-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .how-it-works {
+        padding: 70px 5%;
+    }
+
+    .process-content {
+        grid-template-columns: 1fr;
+    }
+
+    .process-tabs {
+        flex-direction: column;
+    }
+
+    .process-tab {
+        width: 100%;
+    }
+
+    .process-card {
+        min-height: auto;
+    }
+
+    .process-bottom h3 {
+        font-size: 21px;
+    }
+}
+
+</style>
+<section class="how-it-works" id="how-it-works">
+    <div class="how-header">
+        <span class="section-tag">SIMPLE PROCESS</span>
+        <h2>How <span>InternConnect</span> Works</h2>
+        <p>
+            Connecting students with registered companies and technology
+            opportunities across Nigeria has never been easier.
+        </p>
+    </div>
+
+    <div class="process-tabs">
+        <button class="process-tab active" data-target="student-process">
+            For Students
+        </button>
+
+        <button class="process-tab" data-target="company-process">
+            For Companies
+        </button>
+    </div>
+
+    <!-- STUDENT PROCESS -->
+    <div class="process-content active" id="student-process">
+
+        <div class="process-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">👤</div>
+            <h3>Create Your Account</h3>
+            <p>
+                Register as a student using your personal and academic
+                information to access InternConnect.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">📍</div>
+            <h3>Select Your Location</h3>
+            <p>
+                Choose your preferred state and city in Nigeria to discover
+                internship opportunities around your selected location.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">🏢</div>
+            <h3>Explore Companies</h3>
+            <p>
+                Browse registered companies, technology hubs and available
+                internship programmes.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">04</div>
+            <div class="step-icon">📨</div>
+            <h3>Apply for Internship</h3>
+            <p>
+                Select an opportunity that matches your interests and
+                submit your application.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">05</div>
+            <div class="step-icon">📊</div>
+            <h3>Track Your Progress</h3>
+            <p>
+                Visit your student dashboard to monitor applications,
+                receive updates and manage saved opportunities.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- COMPANY PROCESS -->
+    <div class="process-content" id="company-process">
+
+        <div class="process-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">🏢</div>
+            <h3>Register Your Company</h3>
+            <p>
+                Create a company account and provide the necessary
+                organisation details.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">📝</div>
+            <h3>Build Your Profile</h3>
+            <p>
+                Add your company information, location, description
+                and profile picture.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">💼</div>
+            <h3>Post Opportunities</h3>
+            <p>
+                Publish available internship programmes, requirements,
+                locations and available slots.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">04</div>
+            <div class="step-icon">👥</div>
+            <h3>Manage Applicants</h3>
+            <p>
+                Review student applications and decide which applicants
+                to accept or reject.
+            </p>
+        </div>
+
+        <div class="process-card">
+            <div class="step-number">05</div>
+            <div class="step-icon">📈</div>
+            <h3>Monitor Progress</h3>
+            <p>
+                Manage internship openings, monitor applications and
+                review applicant statistics through your dashboard.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="process-bottom">
+        <h3>Your next internship opportunity starts here.</h3>
+        <p>Join InternConnect and take the next step in your career.</p>
+
+        <a href="{% url 'Internapp:index.html' %}" class="process-cta">
+            home <span>→</span>
+        </a>
+    </div>
+</section>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".process-tab");
+    const contents = document.querySelectorAll(".process-content");
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+
+            // Remove active state from all tabs
+            tabs.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            // Hide all process sections
+            contents.forEach(function (content) {
+                content.classList.remove("active");
+            });
+
+            // Activate selected tab and section
+            tab.classList.add("active");
+
+            const target = document.getElementById(
+                tab.dataset.target
+            );
+
+            if (target) {
+                target.classList.add("active");
+            }
+        });
+    });
+});
+
+</script>

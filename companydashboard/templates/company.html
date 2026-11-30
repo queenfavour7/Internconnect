@@ -1,0 +1,762 @@
+{% load tailwind_tags %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternConnect</title>
+<style>
+    
+:root {
+    --background: #09090f;
+    --sidebar: #101019;
+    --panel: #14141f;
+    --border: #29293a;
+    --text: #f4f4f8;
+    --muted: #9b9bb0;
+    --purple: #9b7bff;
+    --purple-dark: #7654e8;
+    --green: #51d6a0;
+    --red: #ff777f;
+}
+
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 30px 20px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--purple);
+}
+
+.side-label, .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 8px;
+}
+
+.nav-link, .logout {
+    padding: 12px;
+    border-radius: 9px;
+    color: var(--muted);
+    transition: background .2s, color .2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white;
+    background: #27213c;
+}
+
+.logout {
+    margin-top: auto;
+    color: var(--red);
+}
+
+.main-content {
+    min-width: 0;
+    padding: 30px clamp(16px, 3vw, 42px);
+}
+
+.topbar, .welcome, .section-heading, .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h1, .welcome h2, .section-heading h2 {
+    margin: 0;
+}
+
+.topbar h1 {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.company-avatar, .avatar-placeholder {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #30254f;
+    color: #d8ccff;
+    font-weight: bold;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.welcome {
+    margin: 28px 0;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(120deg, #1c1830, #13131e);
+}
+
+.welcome h2 {
+    font-size: clamp(23px, 3vw, 34px);
+}
+
+.welcome p:not(.eyebrow) {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.primary-button, .secondary-button, .danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-button {
+    background: var(--purple);
+    color: #100c1d;
+}
+
+.primary-button:hover {
+    background: #b3a0ff;
+}
+
+.secondary-button {
+    background: #222231;
+    border-color: #37374b;
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    border-color: var(--purple);
+}
+
+.danger-button {
+    background: #391d27;
+    color: #ffabb0;
+    border-color: #5a2936;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.stat-card, .panel {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 14px;
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-card span, .stat-card p, .muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 10px 0 0;
+}
+
+.stat-card p {
+    margin-bottom: 0;
+}
+
+.panel {
+    padding: clamp(16px, 2vw, 26px);
+    margin-bottom: 24px;
+    scroll-margin-top: 18px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2, .panel > h2 {
+    font-size: 21px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-grid label, .year-select {
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+    color: #dedeea;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    background: #0e0e17;
+    border: 1px solid #333347;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 11px 12px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 2px #9b7bff20;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.message {
+    font-size: 13px;
+    color: var(--green);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.program-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #101019;
+}
+
+.program-card h3 {
+    margin: 16px 0 8px;
+}
+
+.program-card p {
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #29283b;
+    color: #d0c5ff;
+    font-size: 11px;
+}
+
+.status-open {
+    color: var(--green);
+    background: #15382f;
+}
+
+.status-closed {
+    color: #ffb1b6;
+    background: #3b2028;
+}
+
+.search-input {
+    max-width: 230px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+    min-width: 680px;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-cell img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-cell .avatar-placeholder {
+    width: 36px;
+    height: 36px;
+}
+
+.empty-state {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.chart-container {
+    max-width: 430px;
+    height: 320px;
+    margin: 0 auto;
+}
+
+.page-footer {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+        position: fixed;
+        z-index: 10;
+        left: 0;
+        width: 250px;
+        box-shadow: 10px 0 35px #0008;
+    }
+
+    .sidebar.show {
+        display: flex;
+    }
+
+    .menu-button {
+        display: inline-block;
+    }
+
+    .topbar {
+        justify-content: flex-start;
+    }
+
+    .topbar > div:nth-child(2) {
+        flex: 1;
+    }
+
+    .company-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .program-grid, .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 430px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 18px 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+</style>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <a href="#" class="brand">Intern<span>Connect</span></a>
+        <p class="side-label">COMPANY WORKSPACE</p>
+        <nav>
+            <a href="#overview" class="nav-link active">▦ Overview</a>
+            <a href="#programs" class="nav-link">▤ Internship Programs</a>
+            <a href="#applicants" class="nav-link">♙ Applicants</a>
+            <a href="#analytics" class="nav-link">◷ Analytics</a>
+            <a href="#profile" class="nav-link">⚙ Company Profile</a>
+        </nav>
+        <form action="{% url 'companydashboard:logout' %}" method="post" style="display: inline;">
+             {% csrf_token %}
+            <button type="submit" style="background: none; border: none; color: #dc3545; padding: 0; cursor: pointer; font: inherit; text-decoration: underline;">
+                 Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <main class="main-content">
+                <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+            <div>
+                <p class="eyebrow">COMPANY WORKSPACE</p>
+                <h1>{{ request.user.company_profile.company.name|default:"Company Dashboard" }}</h1>
+            </div>
+            <div class="profile-avatar" title="{{ request.user.company_profile.company.name }}">
+                 {{ request.user.company_profile.company.name|first|upper }}
+            </div>
+        </header>
+
+        <section id="overview" class="welcome">
+            <div>
+                <p class="eyebrow">YOUR INTERNSHIP CENTRE</p>
+                <h2>Welcome, {{ request.user.company_profile.company.name }}</h2>
+                <p>Manage your internship opportunities and student applications.</p>
+            </div>
+            <a href="#programs" class="primary-button">+ Post internship</a>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total programs</span>
+                <h2>{{ total_programs|default:"0" }}</h2>
+                <p>Internship opportunities</p>
+            </article>
+            <article class="stat-card">
+                <span>Total applicants</span>
+                <h2>{{ total_applicants|default:"0" }}</h2>
+                <p>Applications received</p>
+            </article>
+            <article class="stat-card">
+                <span>Accepted students</span>
+                <h2>{{ accepted_applicants|default:"0" }}</h2>
+                <p>Successful applications</p>
+            </article>
+            <article class="stat-card">
+                <span>Open programs</span>
+                <h2>{{ open_programs|default:"0" }}</h2>
+                <p>Currently accepting applications</p>
+            </article>
+        </section>
+
+        <section class="panel" id="programs">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OPPORTUNITIES</p>
+                    <h2>Post an internship</h2>
+                </div>
+            </div>
+
+            <form id="programForm" method="post" class="form-grid">
+                {% csrf_token %}
+                <label>Program title
+                    <input name="title" required maxlength="200" placeholder="e.g. Frontend Developer Intern">
+                </label>
+                <label>Industry / field
+                    <input name="industry" placeholder="e.g. Software Engineering">
+                </label>
+                <label>State
+                    <input name="state" required placeholder="e.g. Anambra" required>
+                </label>
+                <label>City 
+                    <input name="city" required placeholder="e.g. Awka" required>
+                </label>
+                <label>Available spaces
+                    <input name="available_slots" type="number" min="1" required value="5" required>
+                </label>
+                <label>Application portal
+                    <select name="is_open">
+                        <option value="true">Open</option>
+                        <option value="false">Closed</option>
+                    </select>
+                </label>
+                <label class="full-width">Program description
+                    <textarea name="description" rows="3" required placeholder="Describe the internship and responsibilities..."></textarea>
+                </label>
+                <label class="full-width">Requirements
+                    <textarea name="requirements" rows="2" placeholder="Skills, qualifications and other requirements..."></textarea>
+                </label>
+                <div class="full-width form-actions">
+                    <button class="primary-button" type="submit">Preview program</button>
+                    <p id="programMessage" class="message" role="status"></p>
+                </div>
+            </form>
+        </section>   
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR LISTINGS</p>
+                    <h2>Internship programs</h2>
+                </div>
+            </div>
+
+            <div class="program-grid" id="programList">
+                {% for program in programs %}
+                <article class="program-card">
+                    <div class="card-top">
+                        <span class="status {% if program.is_open %}status-open{% else %}status-closed{% endif %}">
+                            {% if program.is_open %}Open{% else %}Closed{% endif %}
+                        </span>
+                        <span class="muted">{{ program.city }}, {{ program.state }}</span>
+                    </div>
+                    <h3>{{ program.title }}</h3>
+                    <p>{{ program.description|truncatewords:22 }}</p>
+                    <p class="muted">Spaces: {{ program.available_slots }}</p>
+
+                    <form method="post" action="{% url 'companydashboard:toggle_program_portal' program.id %}">
+                        {% csrf_token %}
+                        <button class="secondary-button" type="submit">
+                            {% if program.is_open %}Close portal{% else %}Open portal{% endif %}
+                        </button>
+                    </form>
+                </article>
+                {% empty %}
+                <p class="muted">Your published programs will appear here.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel" id="applicants">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RECRUITMENT</p>
+                    <h2>Student applicants</h2>
+                </div>
+                <input id="applicantSearch" class="search-input" placeholder="Search applicants..." aria-label="Search applicants">
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Program</th>
+                        <th>Applied</th>
+                        <th>Status</th>
+                        <th>Decision</th>
+                    </tr>
+                    </thead>
+                    <tbody id="applicantTable">
+                    {% for application in applications %}
+                    <tr data-search="{{ application.student.user.username|lower }} {{ application.program.title|lower }}">
+                        <td>
+                            <div class="student-cell">
+                                {% if application.student.profile_picture %}
+                                <img src="{{ application.student.profile_picture.url }}" alt="Student picture">
+                                {% else %}
+                                <span class="avatar-placeholder">S</span>
+                                {% endif %}
+                                {{ application.student.user.username }}
+                            </div>
+                        </td>
+                        <td>{{ application.program.title }}</td>
+                        <td>{{ application.applied_at|date:"d M Y" }}</td>
+                        <td><span class="status">{{ application.get_status_display }}</span></td>
+                        <td>
+                            <form method="post" action="{% url 'companydashboard:update_application_status' application.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" name="decision" value="accepted" class="secondary-button">
+                                    Accept
+                                </button>
+                                <button type="submit" name="decision" value="rejected" class="danger-button">
+                                    Reject
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="empty-state">No applications to display yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p id="applicantMessage" class="message" role="status"></p>
+        </section>
+
+
+        <section class="panel" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERFORMANCE</p>
+                    <h2>Application analytics</h2>
+                </div>
+                <label class="year-select">Year
+                    <select id="analyticsYear">
+                        {% for year in analytics_years %}
+                        <option value="{{ year }}">{{ year }}</option>
+                        {% empty %}
+                        <option value="{{ current_year }}">{{ current_year }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="applicationChart" aria-label="Application status pie chart"></canvas>
+            </div>
+            <p class="muted">The chart must be supplied with actual application counts from Django.</p>
+        </section>
+
+        <section class="panel" id="profile">
+            <p class="eyebrow">ORGANISATION</p>
+            <h2>Company profile</h2>
+            <p>Keep your company name, location, industry and contact details up to date so students can find you.</p>
+        <form action="{% url 'companydashboard:logout' %}" method="post" style="display: inline;">
+                 {% csrf_token %}
+            <button type="submit" style="background: none; border: none; color: #dc3545; padding: 0; cursor: pointer; font: inherit; text-decoration: underline;">
+                 Logout
+            </button>
+        </form>
+
+        </section>
+
+        <footer class="page-footer">© 2026 InternConnect. Connecting talent with opportunity.</footer>
+    </main>
+</div>
+<script>
+    
+document.addEventListener("DOMContentLoaded", () => {
+    const sidebar = document.getElementById("sidebar");
+    const menuButton = document.getElementById("menuButton");
+
+    menuButton?.addEventListener("click", () => {
+        sidebar?.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".nav-link").forEach(item => {
+                item.classList.remove("active");
+            });
+            link.classList.add("active");
+            sidebar?.classList.remove("show");
+        });
+    });
+
+    // Search existing applicant rows.
+    const search = document.getElementById("applicantSearch");
+    search?.addEventListener("input", () => {
+        const query = search.value.toLowerCase().trim();
+
+        document.querySelectorAll("#applicantTable tr").forEach(row => {
+            const content = (
+                row.dataset.search || row.textContent
+            ).toLowerCase();
+
+            row.hidden = !content.includes(query);
+        });
+    }),
+
+</script>
+</body>
+</html>
+{% endblock  %}

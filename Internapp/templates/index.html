@@ -1,755 +1,1104 @@
+{% extends 'base.html' %}
+{% load tailwind_tags %}
 {% load static %}
 {% block content %}
+{%tailwind_css%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internconnect</title>
+
+    <title>InternConnect | Find Your Internship</title>
+
+    <meta name="description"
+          content="Discover internship opportunities across Nigeria with InternConnect.">
+          <link rel="stylesheet" href="works.html">
 </head>
 <body>
-    <style>
-:root {
-  --bg: #080b12;
-  --panel: #101521;
-  --text: #f4f6fb;
-  --muted: #9ca7b9;
-  --line: rgba(255,255,255,.09);
-  --purple: #9b8cff;
-  --green: #b7f36b;
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-{ box-sizing: border-box; }
+:root {
+    --background: #08090c;
+    --surface: #111319;
+    --surface-light: #191c24;
+    --border: #272a34;
+    --text: #f5f5f7;
+    --muted: #a0a3af;
+    --purple: #a78bfa;
+    --purple-dark: #8b5cf6;
+    --lime: #c4f36b;
+    --orange: #ffb86b;
+}
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-a { color: inherit; text-decoration: none; }
-
-.section-wrap {
-  width: min(1160px, calc(100% - 48px));
-  margin-inline: auto;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+main {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* 2. Hero Section */
 .hero {
-  display: grid;
-  grid-template-columns: 1.03fr .97fr;
-  gap: 55px;
-  align-items: center;
-  padding-top: 85px;
-  padding-bottom: 78px;
-  min-height: 640px;
+    position: relative;
+    width: 100%;
+    min-height: 720px;
+    padding: 100px 8%;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(139, 92, 246, 0.12),
+            transparent 35%
+        ),
+        var(--background);
 }
 
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 1.7px;
-  font-weight: 700;
-  color: #c5cbd7;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.hero-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 14px #b7f36b88;
+.hero-label,
+.section-label {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
 }
 
-.hero h1,
-.section-heading h2,
-.cta-section h2 {
-  font-family: Manrope, sans-serif;
-  font-size: clamp(42px, 5vw, 67px);
-  line-height: 1.08;
-  letter-spacing: -2.8px;
-  margin: 22px 0 20px;
-  font-weight: 800;
+.hero h1 {
+    font-size: clamp(42px, 5.2vw, 70px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    margin-bottom: 25px;
 }
 
-.gradient-text {
-  background: linear-gradient(100deg, #c2b9ff, #8b7aff 50%, #a9f5a2);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.hero h1 span,
+.section-heading h2 span,
+.closing-content h2 span {
+    color: var(--purple);
 }
 
 .hero-description {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 490px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 520px;
+    margin-bottom: 32px;
 }
 
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 29px;
+/* 3. Buttons */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  padding: 14px 19px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: transform .2s, background .2s;
+.btn {
+    min-height: 52px;
+    padding: 14px 23px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
 }
 
-.button:hover { transform: translateY(-2px); }
-
-.button-primary {
-  background: var(--green);
-  color: #11190c;
-  box-shadow: 0 8px 28px #b7f36b16;
+.btn:hover {
+    transform: translateY(-3px);
 }
 
-.button-primary:hover { background: #c8ff87; }
-
-.button-quiet {
-  border: 1px solid var(--line);
-  color: #e6eaf2;
+.btn-primary {
+    color: #10120b;
+    background: var(--lime);
+    border: 1px solid var(--lime);
 }
 
-.trust-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 35px;
+.btn-primary:hover {
+    background: #d5ff8b;
 }
 
-.trust-row p {
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0;
+.btn-primary span {
+    font-size: 19px;
 }
 
-.trust-row strong { color: #edf0f7; }
-
-.avatar-stack { display: flex; padding-left: 4px; }
-
-.avatar-stack span {
-  width: 31px;
-  height: 31px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 2px solid var(--bg);
-  margin-left: -5px;
-  background: #594f85;
-  color: white;
-  font-size: 9px;
-  font-weight: 700;
+.btn-secondary {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid #41434d;
 }
 
-.avatar-stack span:nth-child(2) { background: #38695e; }
-.avatar-stack span:nth-child(3) { background: #916346; }
-.avatar-stack span:nth-child(4) { background: #242b3b; }
+.btn-secondary:hover {
+    background: var(--surface-light);
+    border-color: var(--purple);
+}
 
+.hero-note {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px rgba(196, 243, 107, 0.5);
+}
+
+/* 4. Dashboard Preview */
 .hero-visual {
-  position: relative;
-  min-width: 0;
-  padding: 20px 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 20px 0;
 }
 
-.glow {
-  position: absolute;
-  filter: blur(55px);
-  border-radius: 50%;
-  pointer-events: none;
+.visual-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: var(--purple-dark);
+    filter: blur(120px);
+    opacity: 0.18;
+    border-radius: 50%;
 }
 
-.glow-one {
-  width: 210px;
-  height: 210px;
-  background: #6d5be83b;
-  top: 30px;
-  right: 30px;
+.dashboard-preview {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    padding: 25px;
+    border: 1px solid #34313f;
+    border-radius: 20px;
+    background: rgba(17, 19, 25, 0.96);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    animation: floatIn 0.8s ease both;
 }
 
-.glow-two {
-  width: 160px;
-  height: 160px;
-  background: #a3ed6a1a;
-  bottom: 10px;
-  left: 5px;
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
 }
 
-.preview-window {
-  position: relative;
-  border: 1px solid #2a3040;
-  background: #0d111b;
-  border-radius: 17px;
-  overflow: hidden;
-  box-shadow: 0 30px 90px #0008;
-  transform: rotate(1deg);
+.preview-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
-.window-top {
-  height: 43px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 15px;
-  border-bottom: 1px solid var(--line);
-  color: #687386;
-  font-size: 10px;
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: #111;
+    background: var(--lime);
+    font-size: 17px;
+    font-weight: 900;
 }
 
-.window-dots { display: flex; gap: 5px; }
-.window-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #444b5b;
-}
-.window-dots i:first-child { background: #ee817c; }
-.window-dots i:nth-child(2) { background: #e9c26d; }
-.window-dots i:nth-child(3) { background: #8ccf91; }
-
-.preview-content { padding: 23px 22px 25px; }
-
-.preview-greeting {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.preview-status {
+    color: var(--lime);
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(196, 243, 107, 0.1);
 }
 
-.preview-greeting small {
-  font-size: 8px;
-  letter-spacing: 1.4px;
-  color: #8e99ac;
+.preview-welcome {
+    padding: 25px 0 20px;
 }
 
-.preview-greeting h3 {
-  font: 700 23px Manrope;
-  margin: 7px 0 18px;
+.preview-small {
+    color: var(--purple);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
 }
 
-.mini-profile {
-  height: 35px;
-  width: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--green);
-  color: #18220f;
-  font-size: 11px;
-  font-weight: 800;
+.preview-welcome h2 {
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 8px 0;
 }
 
-.search-preview {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #151b28;
-  border: 1px solid #252d3d;
-  padding: 12px;
-  border-radius: 8px;
-  color: #778397;
-  font-size: 10px;
+.preview-welcome p {
+    color: var(--muted);
+    font-size: 12px;
 }
 
-.search-preview > span { font-size: 18px; }
-
-.search-preview kbd {
-  margin-left: auto;
-  border: 1px solid #30394a;
-  border-radius: 4px;
-  padding: 3px 5px;
-  font-size: 8px;
+.preview-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0c0e13;
+    color: #858896;
+    font-size: 11px;
 }
 
-.preview-label {
-  display: flex;
-  justify-content: space-between;
-  margin: 23px 0 11px;
-  font-size: 8px;
-  letter-spacing: 1.2px;
-  color: #8c98ab;
-  font-weight: 700;
+.preview-search span:first-child {
+    color: var(--purple);
+    font-size: 19px;
 }
 
-.preview-label a { color: var(--green); letter-spacing: 0; }
+.preview-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.preview-section-heading h3 {
+    font-size: 13px;
+}
+
+.preview-section-heading > span {
+    color: var(--purple);
+    font-size: 10px;
+}
 
 .opportunity-card {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: #121825;
-  border: 1px solid #252c3a;
-  border-radius: 9px;
-  padding: 12px;
-  margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #14161d;
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
 }
 
-.company-icon {
-  height: 37px;
-  width: 37px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 13px;
+.opportunity-card:hover {
+    border-color: var(--purple-dark);
+    transform: translateX(3px);
 }
 
-.icon-purple { background: #51458a; color: #e1dbff; }
-.icon-green { background: #234b40; color: #c2f5d6; }
-.icon-orange { background: #684632; color: #ffe0bd; }
+.opportunity-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.icon-purple {
+    color: var(--purple);
+    background: rgba(167, 139, 250, 0.13);
+}
+
+.icon-green {
+    color: var(--lime);
+    background: rgba(196, 243, 107, 0.1);
+}
+
+.icon-orange {
+    color: var(--orange);
+    background: rgba(255, 184, 107, 0.12);
+}
 
 .opportunity-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
 
-.opportunity-info strong {
-  font-size: 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.opportunity-info h4 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 3px;
 }
 
-.opportunity-info > span { font-size: 9px; color: #8d99ac; }
-.tags { display: flex; gap: 5px; }
-
-.tags em {
-  font-size: 8px;
-  font-style: normal;
-  color: #b8c1d0;
-  background: #202838;
-  border-radius: 4px;
-  padding: 4px 6px;
+.opportunity-info p {
+    color: var(--muted);
+    font-size: 10px;
 }
 
-.arrow-circle {
-  margin-left: auto;
-  border: 1px solid #30384a;
-  border-radius: 50%;
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  color: #cbd3e0;
-  flex: none;
+.opportunity-arrow {
+    color: var(--muted);
+    font-size: 18px;
 }
 
-.floating-note {
-  position: absolute;
-  right: -20px;
-  bottom: 2px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 15px;
-  background: #151b27;
-  border: 1px solid #333c4b;
-  border-radius: 11px;
-  box-shadow: 0 15px 40px #0006;
+.preview-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
 }
 
-.note-check {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  background: var(--green);
-  color: #18220f;
-  border-radius: 8px;
-  font-weight: 900;
+.bottom-indicator {
+    width: 7px;
+    height: 7px;
+    background: var(--lime);
+    border-radius: 50%;
 }
 
-.floating-note div { display: flex; flex-direction: column; gap: 4px; }
-.floating-note strong { font-size: 10px; }
-.floating-note small { font-size: 9px; color: var(--muted); }
-
-.stats-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 25px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  gap: 20px;
+/* 5. Floating Cards */
+.floating-card {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid #34313f;
+    border-radius: 12px;
+    background: #191b23;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
-.stats-strip div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 25px;
-  border-left: 1px solid var(--line);
+.floating-card-top {
+    top: 55px;
+    right: -15px;
 }
 
-.stats-strip div:first-child { border: 0; padding-left: 0; }
-.stats-strip strong { font: 700 21px Manrope; color: #f4f6fb; }
-.stats-strip span { font-size: 11px; color: var(--muted); }
+.floating-card-bottom {
+    bottom: 45px;
+    left: -25px;
+}
 
-.feature-section { padding-top: 100px; padding-bottom: 100px; }
+.floating-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: var(--lime);
+    background: rgba(196, 243, 107, 0.1);
+    font-size: 17px;
+}
+
+.floating-icon-purple {
+    color: var(--purple);
+    background: rgba(167, 139, 250, 0.12);
+}
+
+.floating-card strong,
+.floating-card small {
+    display: block;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card small {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+/* 6. Features Section */
+.features {
+    padding: 100px 8%;
+    background: #0d0f14;
+    border-top: 1px solid #191b23;
+    border-bottom: 1px solid #191b23;
+}
 
 .section-heading {
-  text-align: center;
-  max-width: 570px;
-  margin: 0 auto 42px;
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
 }
 
-.section-heading h2 {
-  font-size: 43px;
-  letter-spacing: -1.7px;
-  margin: 16px 0;
+.section-heading .section-label {
+    margin-bottom: 15px;
 }
 
-.muted-heading { color: #778397; }
+.section-heading h2,
+.closing-content h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
 
-.section-heading > p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+.section-heading > p,
+.closing-content > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
 }
 
 .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .feature-card {
-  background: linear-gradient(145deg, #111724, #0d111a);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 25px;
-  transition: border-color .2s, transform .2s;
+    position: relative;
+    min-width: 0;
+    padding: 30px 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .feature-card:hover {
-  border-color: #535d72;
-  transform: translateY(-4px);
+    transform: translateY(-6px);
+    border-color: #51476a;
 }
 
 .feature-icon {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  font-size: 23px;
-  margin-bottom: 24px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 23px;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: 700;
 }
 
-.purple-icon { background: #30294d; color: #c3baff; }
-.green-icon { background: #243b2b; color: var(--green); }
-.orange-icon { background: #443124; color: #ffbf8c; }
+.purple-icon {
+    color: var(--purple);
+    background: rgba(167, 139, 250, 0.12);
+}
 
-.feature-card h3 { font: 700 17px Manrope; margin: 0 0 12px; }
+.green-icon {
+    color: var(--lime);
+    background: rgba(196, 243, 107, 0.1);
+}
+
+.orange-icon {
+    color: var(--orange);
+    background: rgba(255, 184, 107, 0.1);
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
 
 .feature-card p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-  min-height: 65px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
 }
 
-.feature-card > a {
-  display: inline-block;
-  margin-top: 13px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--green);
+.feature-number {
+    display: block;
+    margin-top: 25px;
+    color: #383b46;
+    font-size: 30px;
+    font-weight: 800;
 }
 
-.cta-section {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  padding: 45px 48px;
-  margin-bottom: 90px;
-  border: 1px solid #343b49;
-  border-radius: 18px;
-  background: linear-gradient(110deg, #151c2a, #10151f);
+/* 7. Closing Call to Action */
+.closing-section {
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 8%;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(139, 92, 246, 0.15),
+            transparent 55%
+        ),
+        var(--background);
 }
 
-.cta-section > div:first-child { position: relative; z-index: 1; }
-
-.cta-section h2 {
-  font-size: 35px;
-  letter-spacing: -1.3px;
-  margin: 14px 0;
+.closing-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
 }
 
-.cta-section p { font-size: 12px; color: var(--muted); line-height: 1.7; }
-
-.cta-section .button { position: relative; z-index: 1; flex: none; }
-
-.cta-orb {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: #9283ff1c;
-  filter: blur(30px);
-  right: 10%;
-  top: -130px;
+.closing-content .section-label {
+    margin-bottom: 16px;
 }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 65px; }
-  .hero-copy { max-width: 650px; }
-  .hero-visual { max-width: 580px; width: 100%; margin: auto; }
-  .floating-note { right: -8px; }
-  .feature-section { padding-top: 75px; padding-bottom: 75px; }
+.closing-content h2 {
+    margin-bottom: 20px;
 }
 
-@media (max-width: 620px) {
-  .section-wrap { width: min(100% - 32px, 1160px); }
-  .hero { padding-top: 48px; padding-bottom: 48px; min-height: auto; }
-  .hero h1 { font-size: 43px; letter-spacing: -1.8px; }
-  .hero-description { font-size: 14px; }
-  .button { padding: 13px 14px; }
-  .preview-content { padding: 17px 13px; }
-  .opportunity-card { padding: 9px; gap: 8px; }
-  .opportunity-info strong { font-size: 9px; }
-  .opportunity-info > span { font-size: 8px; }
-  .floating-note { right: 0; bottom: -12px; padding: 10px; }
-  .floating-note small { max-width: 150px; }
-  .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 22px 0; }
-  .stats-strip div { padding-left: 14px; }
-  .stats-strip div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .stats-strip strong { font-size: 18px; }
-  .feature-section { padding-top: 65px; padding-bottom: 65px; }
-  .section-heading h2 { font-size: 37px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .feature-card p { min-height: 0; }
-  .cta-section { align-items: flex-start; flex-direction: column; padding: 30px 23px; margin-bottom: 55px; }
-  .cta-section h2 { font-size: 30px; }
-  .cta-section .button { align-self: flex-start; }
+.closing-content > p {
+    max-width: 550px;
+    margin: 0 auto 30px;
 }
 
-    </style>
-        {% include "db.html" %} 
+.closing-buttons {
+    justify-content: center;
+}
 
-  <div id="navbar-placeholder"></div>
+.closing-decoration {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(167, 139, 250, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
 
-  <main>
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> YOUR NEXT CHAPTER STARTS HERE</span>
-        <h1>Turn your skills<br>into <span class="gradient-text">real experience.</span></h1>
-        <p class="hero-description">
-          Discover internship opportunities, explore verified tech hubs,
-          and take your next career step — all in one place.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="db.html">
-            Explore opportunities <span>↗</span>
-          </a>
-          <a class="button button-quiet" href="#how-it-works">
-            How it works <span>↓</span>
-          </a>
-        </div>
-        <div class="trust-row">
-          <div class="avatar-stack" aria-hidden="true">
-            <span>AM</span><span>JO</span><span>FK</span><span>+</span>
-          </div>
-          <p><strong>Built for ambitious students</strong><br>
-            <span>Across campus to career</span>
-          </p>
-        </div>
-      </div>
+.decoration-one {
+    top: -90px;
+    left: -50px;
+}
 
-      <div class="hero-visual">
-        <div class="glow glow-one"></div>
-        <div class="glow glow-two"></div>
-        <div class="preview-window">
-          <div class="window-top">
-            <div class="window-dots"><i></i><i></i><i></i></div>
-            <span>internconnect.app</span>
-            <span>•••</span>
-          </div>
-          <div class="preview-content">
-            <div class="preview-greeting">
-              <div>
-                <small>YOUR OPPORTUNITY BOARD</small>
-                <h3>Find your place.</h3>
-              </div>
-              <div class="mini-profile">IC</div>
-            </div>
-            <div class="search-preview">
-              <span>⌕</span> Role, skill, or company <kbd>⌘ K</kbd>
-            </div>
-            <div class="preview-label">
-              FEATURED INTERNSHIPS <a href="db.html">View all ↗</a>
-            </div>
+.decoration-two {
+    right: -70px;
+    bottom: -100px;
+    width: 250px;
+    height: 250px;
+}
 
-            <article class="opportunity-card">
-              <div class="company-icon icon-purple">N</div>
-              <div class="opportunity-info">
-                <strong>Frontend Developer Intern</strong>
-                <span>Nova Labs · Lagos, Nigeria</span>
-                <div class="tags"><em>Hybrid</em><em>Frontend</em></div>
-              </div>
-              <span class="arrow-circle">↗</span>
-            </article>
+/* 8. Animation */
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
 
-            <article class="opportunity-card">
-              <div class="company-icon icon-green">T</div>
-              <div class="opportunity-info">
-                <strong>Data Analyst Intern</strong>
-                <span>TechSpring · Abuja, Nigeria</span>
-                <div class="tags"><em>On-site</em><em>Data</em></div>
-              </div>
-              <span class="arrow-circle">↗</span>
-            </article>
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-            <article class="opportunity-card">
-              <div class="company-icon icon-orange">C</div>
-              <div class="opportunity-info">
-                <strong>UI/UX Design Intern</strong>
-                <span>Creative Grid · Remote</span>
-                <div class="tags"><em>Remote</em><em>Design</em></div>
-              </div>
-              <span class="arrow-circle">↗</span>
-            </article>
-          </div>
-        </div>
-        <div class="floating-note">
-          <span class="note-check">✓</span>
-          <div>
-            <strong>Your future, in motion</strong>
-            <small>One connection can change everything.</small>
-          </div>
-        </div>
-      </div>
-    </section>
+/* 9. Tablet Responsive Layout */
+@media (max-width: 1050px) {
+    .hero {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 35px;
+        padding: 80px 6%;
+    }
 
-    <section class="stats-strip section-wrap">
-      <div><strong>36</strong><span>States to explore</span></div>
-      <div><strong>Tech-first</strong><span>Opportunity discovery</span></div>
-      <div><strong>One place</strong><span>Start your journey</span></div>
-      <div><strong>Made for you</strong><span>Student-friendly tools</span></div>
-    </section>
+    .hero h1 {
+        font-size: clamp(38px, 5vw, 58px);
+    }
 
-    <section class="section-wrap feature-section" id="how-it-works">
-      <div class="section-heading">
-        <span class="eyebrow">YOUR CAREER TOOLKIT</span>
-        <h2>Less searching.<br><span class="muted-heading">More growing.</span></h2>
-        <p>Everything you need to take the first step toward meaningful work experience.</p>
-      </div>
+    .dashboard-preview {
+        padding: 20px;
+    }
 
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon purple-icon">⌕</div>
-          <h3>Discover opportunities</h3>
-          <p>Explore internship listings by role, skill, work style, and location across Nigeria.</p>
-          <a href="db.html">Browse opportunities ↗</a>
-        </article>
+    .floating-card-top {
+        right: -8px;
+    }
 
-        <article class="feature-card">
-          <div class="feature-icon green-icon">⌖</div>
-          <h3>Find tech hubs</h3>
-          <p>Learn about technology companies and hubs in different states before you apply.</p>
-          <a href="db.html#hubs">Explore tech hubs ↗</a>
-        </article>
+    .floating-card-bottom {
+        left: -12px;
+    }
 
-        <article class="feature-card">
-          <div class="feature-icon orange-icon">▣</div>
-          <h3>Organise your journey</h3>
-          <p>Save interesting roles and keep track of the opportunities you want to pursue.</p>
-          <a href="db.html#saved">Open your workspace ↗</a>
-        </article>
-      </div>
-    </section>
+    .features {
+        padding: 80px 6%;
+    }
 
-    <section class="cta-section section-wrap">
-      <div>
-        <span class="eyebrow">YOUR NEXT STEP IS CLOSER</span>
-        <h2>Ready to connect<br>your ambition to opportunity?</h2>
-        <p>Start exploring internships and tech hubs that can help you grow.</p>
-      </div>
-      <a class="button button-primary" href="db.html">Get started <span>↗</span></a>
-      <div class="cta-orb"></div>
-    </section>
-  </main>
+    .feature-grid {
+        gap: 16px;
+    }
 
-  <div id="footer-placeholder"></div>
+    .feature-card {
+        padding: 25px 20px;
+    }
+}
 
-  <script>
+/* 10. Mobile Responsive Layout */
+@media (max-width: 760px) {
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 75px 6% 80px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 9vw, 58px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .dashboard-preview {
+        max-width: 100%;
+    }
+
+    .floating-card-top {
+        top: 15px;
+        right: -5px;
+    }
+
+    .floating-card-bottom {
+        bottom: 15px;
+        left: -5px;
+    }
+
+    .features {
+        padding: 75px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .feature-card {
+        padding: 25px;
+    }
+
+    .feature-card h3 {
+        font-size: 17px;
+    }
+
+    .feature-number {
+        margin-top: 15px;
+        font-size: 24px;
+    }
+
+    .closing-section {
+        min-height: auto;
+        padding: 75px 6%;
+    }
+
+    .closing-content h2 {
+        font-size: clamp(30px, 8vw, 42px);
+    }
+
+    .closing-content > p {
+        font-size: 14px;
+    }
+}
+
+/* 11. Small Phones */
+@media (max-width: 420px) {
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        flex: 1 1 auto;
+        padding: 13px 15px;
+        font-size: 13px;
+    }
+
+    .dashboard-preview {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .preview-welcome h2 {
+        font-size: 20px;
+    }
+
+    .opportunity-card {
+        gap: 9px;
+        padding: 10px 8px;
+    }
+
+    .opportunity-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .opportunity-info h4 {
+        font-size: 11px;
+    }
+
+    .floating-card {
+        gap: 7px;
+        padding: 9px 10px;
+    }
+
+    .floating-card strong {
+        font-size: 10px;
+    }
+
+    .floating-card small {
+        font-size: 9px;
+    }
+
+    .floating-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+}
+
+/* 12. Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+  </style>
   
-async function loadSharedComponent(targetId, filePath, cssPath, jsPath) {
-  const target = document.getElementById(targetId);
-  if (!target) return;
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">
+                    YOUR CAREER STARTS HERE
+                </span>
 
-  try {
-    const response = await fetch(filePath);
+                <h1>
+                    Find the right
+                    <span>internship.</span>
+                    Build your future.
+                </h1>
 
-    if (!response.ok) {
-      throw new Error(`Could not load ${filePath}`);
+                <p class="hero-description"> Discover internship opportunities at registered companies and tech hubs across Nigeria. Connect with organisations, gain practical experience, and take the next step in your career. </p>
+
+                <div class="hero-note">
+                    <span class="status-dot"></span>
+                    Opportunities for students across Nigeria
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+
+                <div class="dashboard-preview">
+                    <div class="preview-top">
+                        <div class="preview-brand">
+                            <span class="brand-icon">I</span>
+                            <span>InternConnect</span>
+                        </div>
+
+                        <span class="preview-status">
+                            Explore
+                        </span>
+                    </div>
+
+                    <div class="preview-welcome">
+                        <span class="preview-small">
+                            YOUR NEXT OPPORTUNITY
+                        </span>
+
+                        <h2>Start building your future.</h2>
+
+                        <p>
+                            Find opportunities that match your interests.
+                        </p>
+                    </div>
+
+                    <div class="preview-search">
+                        <span aria-hidden="true">&#9906;</span>
+                        <span>Search internships or companies</span>
+                    </div>
+
+                    <div class="preview-section-heading">
+                        <h3>Featured opportunities</h3>
+                        <span>Discover</span>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <div class="opportunity-icon icon-purple">
+                            &lt;/&gt;
+                        </div>
+
+                        <div class="opportunity-info">
+                            <h4>Frontend Developer</h4>
+                            <p>Technology · Remote</p>
+                        </div>
+
+                        <span class="opportunity-arrow"
+                              aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <div class="opportunity-icon icon-green">
+                            UX
+                        </div>
+
+                        <div class="opportunity-info">
+                            <h4>UI/UX Design Intern</h4>
+                            <p>Design · Hybrid</p>
+                        </div>
+
+                        <span class="opportunity-arrow"
+                              aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="opportunity-card">
+                        <div class="opportunity-icon icon-orange">
+                            { }
+                        </div>
+
+                        <div class="opportunity-info">
+                            <h4>Data Analyst Intern</h4>
+                            <p>Analytics · On-site</p>
+                        </div>
+
+                        <span class="opportunity-arrow"
+                              aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="preview-bottom">
+                        <span>Explore possibilities.</span>
+                        <span class="bottom-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-card-top">
+                    <span class="floating-icon">&#10003;</span>
+                    <div>
+                        <strong>Discover</strong>
+                        <small>New opportunities</small>
+                    </div>
+                </div>
+
+                <div class="floating-card floating-card-bottom">
+                    <span class="floating-icon floating-icon-purple">
+                        &#9733;
+                    </span>
+                    <div>
+                        <strong>Your career</strong>
+                        <small>Begins with experience</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="section-heading">
+                <span class="section-label">WHY INTERNCONNECT?</span>
+
+                <h2>
+                    Everything you need to
+                    <span>get started.</span>
+                </h2>
+
+                <p>
+                    Make your search for internship opportunities
+                    simpler, clearer, and more organised.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon purple-icon">
+                        &#9906;
+                    </div>
+
+                    <h3>Discover Opportunities</h3>
+
+                    <p>
+                        Explore internship opportunities from
+                        participating companies and tech hubs
+                        across different states in Nigeria.
+                    </p>
+
+                    <span class="feature-number">01</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon green-icon">
+                        &#10003;
+                    </div>
+
+                    <h3>Connect with Companies</h3>
+
+                    <p>
+                        Find organisations offering practical
+                        experience that can help you develop
+                        your skills and career.
+                    </p>
+
+                    <span class="feature-number">02</span>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon orange-icon">
+                        &#8599;
+                    </div>
+
+                    <h3>Grow Your Experience</h3>
+
+                    <p>
+                        Take the next step towards your career
+                        by discovering opportunities related
+                        to your field of study.
+                    </p>
+
+                    <span class="feature-number">03</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Final Call to Action -->
+        <section class="closing-section">
+            <div class="closing-content">
+                <span class="section-label">YOUR FUTURE IS WAITING</span>
+
+                <h2>
+                    Your next opportunity
+                    <span>starts here.</span>
+                </h2>
+
+                <p>
+                    Create your account and begin exploring
+                    internship opportunities that can help
+                    you move forward.
+                </p>
+
+                <div class="hero-buttons closing-buttons">
+                    <a href="{% url 'login:login' %}" class="btn btn-primary">
+                        Get Started
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <a href="{% url 'login:login' %}" class="btn btn-secondary">
+                        Log In
+                    </a>
+                </div>
+            </div>
+
+            <div class="closing-decoration decoration-one"></div>
+            <div class="closing-decoration decoration-two"></div>
+        </section>
+    </main>
+
+<script>  
+document.addEventListener("DOMContentLoaded", function () {
+
+    const heroContent = document.querySelector(".hero-content");
+    const heroVisual = document.querySelector(".hero-visual");
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        [heroContent, heroVisual].forEach(function (element) {
+            if (element) {
+                element.classList.add("reveal");
+                observer.observe(element);
+            }
+        });
+    } else {
+        [heroContent, heroVisual].forEach(function (element) {
+            if (element) {
+                element.classList.add("is-visible");
+            }
+        });
     }
 
-    target.innerHTML = await response.text();
-
-    if (!document.querySelector(`link[data-component="${targetId}"]`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = cssPath;
-      link.dataset.component = targetId;
-      document.head.appendChild(link);
-    }
-
-    if (!document.querySelector(`script[data-component="${targetId}"]`)) {
-      const script = document.createElement("script");
-      script.src = jsPath;
-      script.defer = true;
-      script.dataset.component = targetId;
-      document.body.appendChild(script);
-    }
-  } catch (error) {
-    console.error(error);
-    target.innerHTML = `
-      <p class="component-error">
-        This section could not load. Run the project through a local server.
-      </p>`;
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  loadSharedComponent(
-    "navbar-placeholder",
-    "navbar.html",
-    "navbar.css",
-    "navbar.js"
-  );
-
-  loadSharedComponent(
-    "footer-placeholder",
-    "footer.html",
-    "footer.css",
-    "footer.js"
-  );
 });
-
-  </script>
+</script>
 </body>
 </html>
- {% endblock  %}
+{% endblock %}

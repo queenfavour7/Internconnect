@@ -145,14 +145,12 @@
     </button>
 
     <div class="nav-links">
-      <a class="nav-link" href="index.html#how-it-works">How it works</a>
-      <a class="nav-link" href="db.html#opportunities">Opportunities</a>
-      <a class="nav-link" href="db.html#hubs">Tech hubs</a>
+       <a class="nav-link" href="{% url 'Internapp:works' %}">How it works</a>   
     </div>
 
     <div class="nav-actions">
-      <a class="nav-login" href="db.html">Log in</a>
-      <a class="nav-cta" href="db.html">Get started <span>↗</span></a>
+      <a class="nav-login" href="{% url 'login:login' %}">Log in</a>
+      <a class="nav-cta" href="{% url 'login:login' %}">Get started <span>↗</span></a>
     </div>
   </nav>
 </header>

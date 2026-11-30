@@ -6,6 +6,5 @@ from .models import department,Intern
 def home(request):
     return render(request, 'index.html')
 
-def db_view(request):  
-    return render(request, 'db.html')
-
+def works(request):
+    return render(request, 'works.html')
