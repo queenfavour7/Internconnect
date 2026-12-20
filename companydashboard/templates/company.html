@@ -683,22 +683,45 @@ th {
         </section>
 
 
-        <section class="panel" id="analytics">
+                <section class="panel" id="analytics">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">PERFORMANCE</p>
-                    <h2>Application analytics</h2>
+                    <p class="eyebrow">COMPANY GROWTH & PROGRESS</p>
+                    <h2>Application & hiring analytics</h2>
                 </div>
                 <label class="year-select">Year
                     <select id="analyticsYear">
                         {% for year in analytics_years %}
                         <option value="{{ year }}">{{ year }}</option>
                         {% empty %}
-                        <option value="{{ current_year }}">{{ current_year }}</option>
+                        <option value="{{ current_year|default:'2026' }}">{{ current_year|default:'2026' }}</option>
                         {% endfor %}
                     </select>
                 </label>
             </div>
+
+            <!-- Percentage Progress Summary Strip -->
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0;">
+                <div style="background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); padding: 12px 18px; border-radius: 10px; flex: 1; min-width: 180px;">
+                    <span class="muted" style="font-size: 12px; display: block;">YEAR-OVER-YEAR GROWTH</span>
+                    <strong id="growthPctDisplay" style="font-size: 22px; color: #22c55e;">0%</strong>
+                </div>
+                <div style="background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); padding: 12px 18px; border-radius: 10px; flex: 1; min-width: 180px;">
+                    <span class="muted" style="font-size: 12px; display: block;">ACCEPTANCE PROGRESS RATE</span>
+                    <strong id="acceptanceRateDisplay" style="font-size: 22px; color: #3b82f6;">0%</strong>
+                </div>
+                <div style="background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); padding: 12px 18px; border-radius: 10px; flex: 1; min-width: 180px;">
+                    <span class="muted" style="font-size: 12px; display: block;">TOTAL APPLICATIONS IN YEAR</span>
+                    <strong id="yearTotalDisplay" style="font-size: 22px;">0</strong>
+                </div>
+            </div>
+
+            <!-- Monthly Progress Bar Chart -->
+            <div class="chart-container" style="height: 320px; width: 100%; margin-top: 16px;">
+                <canvas id="applicationChart" aria-label="Company growth monthly bar chart"></canvas>
+            </div>
+        </section>
+
 
             <div class="chart-container">
                 <canvas id="applicationChart" aria-label="Application status pie chart"></canvas>
@@ -722,8 +745,8 @@ th {
         <footer class="page-footer">© 2026 InternConnect. Connecting talent with opportunity.</footer>
     </main>
 </div>
+<script src="https://jsdelivr.net"></script>
 <script>
-    
 document.addEventListener("DOMContentLoaded", () => {
     const sidebar = document.getElementById("sidebar");
     const menuButton = document.getElementById("menuButton");
@@ -742,21 +765,123 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Search existing applicant rows.
+      // Search existing applicant rows and show "Result unavailable" when none match
     const search = document.getElementById("applicantSearch");
+    const applicantTable = document.getElementById("applicantTable");
+
     search?.addEventListener("input", () => {
         const query = search.value.toLowerCase().trim();
+        let visibleCount = 0;
 
-        document.querySelectorAll("#applicantTable tr").forEach(row => {
-            const content = (
-                row.dataset.search || row.textContent
-            ).toLowerCase();
+        // Remove any previous search empty-state row
+        const existingNoMatch = document.getElementById("noSearchMatchRow");
+        if (existingNoMatch) {
+            existingNoMatch.remove();
+        }
 
-            row.hidden = !content.includes(query);
+        // Loop through actual applicant rows (ignoring the default Django empty-state row)
+        const rows = applicantTable.querySelectorAll("tr[data-search]");
+        rows.forEach(row => {
+            const content = (row.dataset.search || row.textContent).toLowerCase();
+            const isMatch = content.includes(query);
+            row.hidden = !isMatch;
+            if (isMatch) visibleCount++;
         });
-    }),
 
+        // Hide the default Django "No applications to display yet." row while searching
+        const defaultEmptyRow = applicantTable.querySelector("tr:not([data-search])");
+        if (defaultEmptyRow) {
+            defaultEmptyRow.hidden = query.length > 0;
+        }
+
+        // If the user typed a search query and 0 rows match, show "Result unavailable"
+        if (query.length > 0 && visibleCount === 0) {
+            const noMatchRow = document.createElement("tr");
+            noMatchRow.id = "noSearchMatchRow";
+            noMatchRow.innerHTML = `<td colspan="5" class="empty-state">Result unavailable</td>`;
+            applicantTable.appendChild(noMatchRow);
+        }
+    });
+
+    // Company Growth & Progress Bar Chart
+    const analyticsData = {{ analytics_data_json|default:"{}"|safe }};
+    const yearSelect = document.getElementById("analyticsYear");
+    const canvas = document.getElementById("applicationChart");
+    const growthDisplay = document.getElementById("growthPctDisplay");
+    const acceptanceDisplay = document.getElementById("acceptanceRateDisplay");
+    const yearTotalDisplay = document.getElementById("yearTotalDisplay");
+    let growthChart = null;
+
+    function renderGrowthChart(selectedYear) {
+        if (!canvas) return;
+        const stats = analyticsData[selectedYear] || {
+            monthly_total:,
+            monthly_accepted:,
+            total: 0,
+            growth_pct: 0,
+            acceptance_rate: 0
+        };
+
+        // Update percentage badges
+        if (growthDisplay) {
+            const sign = stats.growth_pct > 0 ? "+" : "";
+            growthDisplay.textContent = `${sign}${stats.growth_pct}%`;
+            growthDisplay.style.color = stats.growth_pct < 0 ? "#ef4444" : "#22c55e";
+        }
+        if (acceptanceDisplay) {
+            acceptanceDisplay.textContent = `${stats.acceptance_rate}%`;
+        }
+        if (yearTotalDisplay) {
+            yearTotalDisplay.textContent = stats.total;
+        }
+
+        if (growthChart) {
+            growthChart.destroy();
+        }
+
+        growthChart = new Chart(canvas, {
+            type: "bar",
+            data: {
+                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+                datasets: [
+                    {
+                        label: "Total Applications",
+                        data: stats.monthly_total,
+                        backgroundColor: "rgba(59, 130, 246, 0.75)",
+                        borderRadius: 6
+                    },
+                    {
+                        label: "Accepted Interns",
+                        data: stats.monthly_accepted,
+                        backgroundColor: "rgba(34, 197, 94, 0.85)",
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                },
+                plugins: {
+                    legend: { position: "top" }
+                }
+            }
+        });
+    }
+
+    if (yearSelect) {
+        renderGrowthChart(yearSelect.value);
+        yearSelect.addEventListener("change", (e) => {
+            renderGrowthChart(e.target.value);
+        });
+    }
+});
 </script>
 </body>
 </html>
-{% endblock  %}
+{% endblock %}

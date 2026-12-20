@@ -1,3 +1,4 @@
+{% load socialaccount %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -769,11 +770,11 @@ button {
                 <div class="field">
                     <div class="label-row">
                         <label for="password">Password</label>
-                        <a href="#" id="forgotPassword" class="forgot-link">
-                             Forgot password?
-                        </a>
+                    <div class="label-row">
+                        <a href="{% url 'password_reset' %}" id="forgotPassword">Forgot Password?</a>
                     </div>
-
+                    </div>
+  
                     <div class="password-wrap">
                         <input type="password"
                                id="password"
@@ -813,7 +814,9 @@ button {
                     Create student account
                     <span aria-hidden="true">&rarr;</span>
                 </button>
-
+                <a href="{% provider_login_url 'google' %}" class="submit-button" style="display: block; text-align: center; text-decoration: none; margin-top: 12px;">
+                    Continue with Google
+                </a>
                 <p class="security-note">
                     Your account information is submitted securely.
                 </p>

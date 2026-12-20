@@ -7,6 +7,8 @@ from .models import Studentprofile, companyprofile
 from companydashboard.models import company, UserCompanyMapping
 from studentsdashboard.models import Student
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, get_user_model
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
 
 # Import profiles from current app
 
@@ -32,7 +34,7 @@ def login_view(request):
         # --- HANDLE LOG IN ---
         if action == 'login':
             try:
-                user_obj = User.objects.get(email=email)
+                user_obj = User.objects.filter(email__iexact=email).first()
                 if user_obj.check_password(password):
                     auth_login(request, user_obj)
                     messages.success(request, "Logged in successfully!")
@@ -125,6 +127,55 @@ def login_view(request):
                 return redirect('studentsdashboard:student_dashboard')
             
     return render(request, "login.html")
+
+def google_login_redirect(request):
+    user = request.user
+    if getattr(user, 'is_company', False):
+        return redirect('companydashboard:index')
+    elif getattr(user, 'is_student', False):
+        return redirect('studentsdashboard:student_dashboard')
+    else:
+        return redirect('login:choose_role')
+
+def choose_role_view(request):
+    # If the user already has a role, send them straight to their dashboard
+    if getattr(request.user, 'is_company', False):
+        return redirect('companydashboard:index')
+    elif getattr(request.user, 'is_student', False):
+        return redirect('studentsdashboard:student_dashboard')
+
+    if request.method == 'POST':
+        role = request.POST.get('role')
+        user = request.user
+
+        with transaction.atomic():
+            if role == 'student':
+                user.is_student = True
+                user.save()
+                Studentprofile.objects.get_or_create(
+                    user=user,
+                    defaults={'major': 'Undeclared', 'end_date': 2026}
+                )
+                return redirect('studentsdashboard:student_dashboard')
+
+            elif role == 'company':
+                company_name = user.get_full_name() or user.username
+                companyprofile.objects.get_or_create(
+                    user=user,
+                    defaults={'company_name': company_name}
+                )
+                new_company, _ = company.objects.get_or_create(name=company_name)
+                UserCompanyMapping.objects.get_or_create(
+                    user=user,
+                    defaults={'company': new_company}
+                )
+                user.is_company = True
+                user.save()
+                return redirect('companydashboard:index')
+
+    return render(request, 'choose_role.html')
+
+
 def logout_view(request):
     auth_logout(request)
     messages.success(request, "You have been logged out.")

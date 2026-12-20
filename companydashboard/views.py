@@ -1,3 +1,5 @@
+import json
+from datetime import datetime
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -50,24 +52,88 @@ def company_view(request):
         messages.success(request, "Internship program published permanently!")
         return redirect("companydashboard:index")
 
-    # --- LOAD EXISTING PROGRAMS & APPLICANTS ---
+    # --- LOAD EXISTING PROGRAMS, APPLICANTS & GROWTH ANALYTICS ---
+    current_year = datetime.now().year
     if company_profile:
         programs = InternshipProgram.objects.filter(company=company_profile).order_by("-created_at")
         applications = InternshipApplication.objects.filter(program__company=company_profile).select_related("student__user", "program")
+
+        # Stats cards
+        total_programs = programs.count()
+        open_programs = programs.filter(is_open=True).count()
+        total_applicants = applications.count()
+        accepted_applicants = applications.filter(status="accepted").count()
+
+        # Analytics years (always include current_year)
+        years_qs = applications.dates("applied_at", "year", order="DESC")
+        analytics_years = sorted(list({d.year for d in years_qs} | {current_year}), reverse=True)
+
+        analytics_data = {}
+        for yr in analytics_years:
+            yr_apps = applications.filter(applied_at__year=yr)
+            prev_yr_apps = applications.filter(applied_at__year=yr - 1)
+
+            yr_total = yr_apps.count()
+            prev_total = prev_yr_apps.count()
+            yr_accepted = yr_apps.filter(status="accepted").count()
+
+            # Monthly counts for Jan (1) through Dec (12)
+            monthly_total = [yr_apps.filter(applied_at__month=m).count() for m in range(1, 13)]
+            monthly_accepted = [yr_apps.filter(applied_at__month=m, status="accepted").count() for m in range(1, 13)]
+
+            # Year-over-Year Growth Percentage
+            if prev_total > 0:
+                growth_pct = round(((yr_total - prev_total) / prev_total) * 100, 1)
+            elif yr_total > 0:
+                growth_pct = 100.0
+            else:
+                growth_pct = 0.0
+
+            # Acceptance Progress Percentage
+            acceptance_rate = round((yr_accepted / yr_total) * 100, 1) if yr_total > 0 else 0.0
+
+            analytics_data[str(yr)] = {
+                "monthly_total": monthly_total,
+                "monthly_accepted": monthly_accepted,
+                "total": yr_total,
+                "accepted": yr_accepted,
+                "growth_pct": growth_pct,
+                "acceptance_rate": acceptance_rate,
+            }
     else:
         programs = []
         applications = []
+        total_programs = 0
+        open_programs = 0
+        total_applicants = 0
+        accepted_applicants = 0
+        analytics_years = [current_year]
+        analytics_data = {
+            str(current_year): {
+                "monthly_total": [0] * 12,
+                "monthly_accepted": [0] * 12,
+                "total": 0,
+                "accepted": 0,
+                "growth_pct": 0.0,
+                "acceptance_rate": 0.0,
+            }
+        }
 
     context = {
         "company_name": company_name,
         "company_profile": company_profile,
         "programs": programs,
         "applications": applications,
+        "total_programs": total_programs,
+        "open_programs": open_programs,
+        "total_applicants": total_applicants,
+        "accepted_applicants": accepted_applicants,
+        "analytics_years": analytics_years,
+        "current_year": current_year,
+        "analytics_data_json": json.dumps(analytics_data),
     }
 
-    # This return belongs to company_view
     return render(request, "company.html", context)
-
 
 def update_application_status(request, application_id):
     """
@@ -94,9 +160,13 @@ def update_application_status(request, application_id):
     return redirect("companydashboard:index")
 
 
+
 @login_required
 @require_POST
 def toggle_program_portal(request, program_id):
+    """
+    Toggles an internship program's portal between Open and Closed.
+    """
     mapping = UserCompanyMapping.objects.select_related("company").filter(user=request.user).first()
     if not mapping:
         messages.error(request, "Company account not found.")
@@ -108,7 +178,6 @@ def toggle_program_portal(request, program_id):
         company=mapping.company
     )
 
-    # Flip True to False, or False to True
     program.is_open = not program.is_open
     program.save()
 

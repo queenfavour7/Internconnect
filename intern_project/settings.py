@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+from dotenv import load_dotenv
 import dj_database_url
 
 """
@@ -49,7 +51,44 @@ INSTALLED_APPS = [
     'admin_monitor',
     'tailwind',
     'theme',
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
 ]
+
+SITE_ID = 1
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+# Redirect after login
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
+
+# Optional: Skip the intermediate "Continue" page when clicking Google Login
+SOCIALACCOUNT_LOGIN_ON_GET = True
+
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': os.environ.get('GOOGLE_CLIENT_ID'),
+            'secret': os.environ.get('GOOGLE_CLIENT_SECRET'),
+            'key': ''
+        },
+        'SCOPE': ['profile', 'email'],
+       'AUTH_PARAMS': {
+            'access_type': 'online',
+            'prompt': 'select_account', 
+       }
+    }
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -59,6 +98,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'intern_project.urls'
@@ -148,13 +188,22 @@ STATICFILES_DIRS = [
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+#MAILERS = {
+  #  'default': {
+       # 'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+ #   },
+#}  
 
 import os
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 465
+EMAIL_USE_SSL = True
+EMAIL_HOST_USER = os.environ.get('okofavour07@gmail.com')
+EMAIL_HOST_PASSWORD = os.environ.get('mcabbazxtrlkntjh')
+DEFAULT_FROM_EMAIL = os.environ.get('InternConnect <okofavour07@gmail.com>')
+
 
 # Absolute filesystem path to the directory that will hold user-uploaded files.
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -172,3 +221,5 @@ LOGOUT_REDIRECT_URL = 'login'
 LOGIN_URL = '/auth/login/'  
 
 LOGIN_REDIRECT_URL = '/auth-callback/'
+LOGIN_REDIRECT_URL = '/auth/google-redirect/'
+
