@@ -1,6 +1,4 @@
 import os
-from pathlib import Path
-from dotenv import load_dotenv
 import dj_database_url
 
 """
@@ -70,6 +68,14 @@ LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/login/'
 
 # Optional: Skip the intermediate "Continue" page when clicking Google Login
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', override=True)
+
+
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
