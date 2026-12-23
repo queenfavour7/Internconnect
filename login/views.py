@@ -36,7 +36,7 @@ def login_view(request):
             try:
                 user_obj = User.objects.filter(email__iexact=email).first()
                 if user_obj.check_password(password):
-                    auth_login(request, user_obj)
+                    auth_login(request, user_obj, backend='django.contrib.auth.backends.ModelBackend')
                     messages.success(request, "Logged in successfully!")
                     
                     # Route based on the user's actual saved role in the database
@@ -122,7 +122,7 @@ def login_view(request):
                 )
 
                 # 3. Log in and redirect
-                auth_login(request, new_user)
+                auth_login(request, new_user, backend='django.contrib.auth.backends.ModelBackend')
                 messages.success(request, "Student account registered successfully!")
                 return redirect('studentsdashboard:student_dashboard')
             

@@ -30,8 +30,14 @@ SECRET_KEY = 'django-insecure-a%12qxkf_5n@+%9s4uyr^$1w9i=sc*@&6t75lmh6qj27%+%3qw
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS =  ['https://*.loca.lt']
+CSRF_TRUSTED_ORIGINS = ['https://*.loca.lt', 'https://*.onrender.com']
 
+CSRF_TRUSTED_ORIGINS = [
+    host.strip() for host in os.getenv(
+        'CSRF_TRUSTED_ORIGINS',
+        'https://*.loca.lt,https://*.onrender.com'
+    ).split(',') if host.strip()
+]
 # Application definition
 AUTH_USER_MODEL = 'login.user'
 
@@ -75,6 +81,8 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env', override=True)
 
+SECRET_KEY = os.environ.get('!9m&%z(r0d27m8((^-^&%+gbe@uq#26*!ur4mda32u7s-#szi1k', 'django-insecure-local-dev-key-change-me')
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
@@ -105,6 +113,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
 ]
 
 ROOT_URLCONF = 'intern_project.urls'
@@ -130,12 +141,19 @@ WSGI_APPLICATION = 'intern_project.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+#DATABASES = {
+    #'default': {
+   #     'ENGINE': 'django.db.backends.sqlite3',
+  #      'NAME': BASE_DIR / 'db.sqlite3',
+ #   }
+#}
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600
+    )
 }
+
 
 
 # Password validation
@@ -172,10 +190,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'your-local-dev-secret-key')
-DEBUG = 'RENDER' not in os.environ
+#SECRET_KEY = os.environ.get('Q-A32dEIY1zx0ixGTZWIdiCcCF9lnykm2qNeXJa4uVk', 'your-local-dev-secret-key')
+#DEBUG = 'RENDER' not in os.environ
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.onrender.com', '.loca.lt']
 RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
@@ -190,6 +208,28 @@ STATICFILES_DIRS = [
    BASE_DIR / 'static', 
 
 ]
+
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+if not DEBUG or DEBUG == 'False':
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE =True
+    SECURE_BROWSER_XSS_FILTER =True
+    SECURE_CONTENT_TYPE_NONSNIFF = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -228,4 +268,3 @@ LOGIN_URL = '/auth/login/'
 
 LOGIN_REDIRECT_URL = '/auth-callback/'
 LOGIN_REDIRECT_URL = '/auth/google-redirect/'
-

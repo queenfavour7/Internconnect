@@ -20,13 +20,14 @@ from django.conf import settings
 from django.conf.urls.static import static
 from studentsdashboard.views import auth_callback_redirect
 from django.contrib.auth import views as auth_views
+from django.views.generic import TemplateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('Internapp.urls')),
     # Google Login URLs (django-allauth)
     path('accounts/', include('allauth.urls')),
-
+    path('privacy-policy/', TemplateView.as_view(template_name='privacy.html'), name='privacy_policy'),
     # Forgot Password URLs (Built-in Django)
     path('password-reset/', 
          auth_views.PasswordResetView.as_view(template_name='password_reset.html'), 
