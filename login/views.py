@@ -126,7 +126,7 @@ def login_view(request):
                 messages.success(request, "Student account registered successfully!")
                 return redirect('studentsdashboard:student_dashboard')
             
-    return render(request, "login/login.html")
+        return render(request, "login.html")
 
 def google_login_redirect(request):
     user = request.user
